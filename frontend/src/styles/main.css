@@ -1,0 +1,384 @@
+/* Tailwind CSS imports */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Variables for theming */
+:root {
+  /* Terminal color palette */
+  --color-terminal-50: #f8fafc;
+  --color-terminal-100: #f1f5f9;
+  --color-terminal-200: #e2e8f0;
+  --color-terminal-300: #cbd5e1;
+  --color-terminal-400: #94a3b8;
+  --color-terminal-500: #64748b;
+  --color-terminal-600: #475569;
+  --color-terminal-700: #334155;
+  --color-terminal-800: #1e293b;
+  --color-terminal-900: #0f172a;
+  --color-terminal-950: #020617;
+  
+  /* Cargo status colors */
+  --color-cargo-planned: #3b82f6;
+  --color-cargo-allocated: #f59e0b;
+  --color-cargo-occupied: #10b981;
+  --color-cargo-blocked: #ef4444;
+  --color-cargo-maintenance: #8b5cf6;
+  
+  /* Grid type colors */
+  --color-grid-ground: #22c55e;
+  --color-grid-rack: #3b82f6;
+  --color-grid-warehouse: #8b5cf6;
+  --color-grid-roro: #f59e0b;
+  --color-grid-liquid: #06b6d4;
+}
+
+/* Base styles */
+@layer base {
+  html {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    @apply bg-terminal-900 text-terminal-100;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+  }
+  
+  /* Headings */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold text-terminal-100;
+  }
+  
+  h1 { @apply text-2xl; }
+  h2 { @apply text-xl; }
+  h3 { @apply text-lg; }
+  h4 { @apply text-base; }
+  h5 { @apply text-sm; }
+  h6 { @apply text-xs; }
+  
+  /* Links */
+  a {
+    @apply text-blue-400 hover:text-blue-300 transition-colors;
+  }
+  
+  /* Form elements */
+  input, textarea, select {
+    @apply bg-terminal-800 border-terminal-600 text-terminal-100 placeholder-terminal-400;
+  }
+  
+  input:focus, textarea:focus, select:focus {
+    @apply border-blue-500 ring-1 ring-blue-500;
+  }
+}
+
+/* Component styles */
+@layer components {
+  /* Button styles */
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .btn-primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500;
+  }
+  
+  .btn-secondary {
+    @apply bg-terminal-700 text-terminal-200 hover:bg-terminal-600 focus:ring-terminal-500;
+  }
+  
+  .btn-success {
+    @apply bg-green-600 text-white hover:bg-green-700 focus:ring-green-500;
+  }
+  
+  .btn-warning {
+    @apply bg-yellow-600 text-white hover:bg-yellow-700 focus:ring-yellow-500;
+  }
+  
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+  }
+  
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+  
+  .btn-lg {
+    @apply px-6 py-3 text-lg;
+  }
+  
+  /* Card styles */
+  .card {
+    @apply bg-terminal-800 border border-terminal-700 rounded-lg shadow-terminal;
+  }
+  
+  .card-header {
+    @apply px-6 py-4 border-b border-terminal-700;
+  }
+  
+  .card-body {
+    @apply px-6 py-4;
+  }
+  
+  .card-footer {
+    @apply px-6 py-4 border-t border-terminal-700;
+  }
+  
+  /* Form styles */
+  .form-group {
+    @apply mb-4;
+  }
+  
+  .form-label {
+    @apply block text-sm font-medium text-terminal-200 mb-2;
+  }
+  
+  .form-input {
+    @apply w-full px-3 py-2 bg-terminal-800 border border-terminal-600 rounded-lg text-terminal-100 placeholder-terminal-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500;
+  }
+  
+  .form-select {
+    @apply w-full px-3 py-2 bg-terminal-800 border border-terminal-600 rounded-lg text-terminal-100 focus:border-blue-500 focus:ring-1 focus:ring-blue-500;
+  }
+  
+  .form-textarea {
+    @apply w-full px-3 py-2 bg-terminal-800 border border-terminal-600 rounded-lg text-terminal-100 placeholder-terminal-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 resize-vertical;
+  }
+  
+  /* Badge styles */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .badge-primary {
+    @apply bg-blue-100 text-blue-800;
+  }
+  
+  .badge-success {
+    @apply bg-green-100 text-green-800;
+  }
+  
+  .badge-warning {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+  
+  .badge-danger {
+    @apply bg-red-100 text-red-800;
+  }
+  
+  .badge-secondary {
+    @apply bg-terminal-100 text-terminal-800;
+  }
+  
+  /* Dark mode badge variants */
+  .dark .badge-primary {
+    @apply bg-blue-900 text-blue-200;
+  }
+  
+  .dark .badge-success {
+    @apply bg-green-900 text-green-200;
+  }
+  
+  .dark .badge-warning {
+    @apply bg-yellow-900 text-yellow-200;
+  }
+  
+  .dark .badge-danger {
+    @apply bg-red-900 text-red-200;
+  }
+  
+  .dark .badge-secondary {
+    @apply bg-terminal-700 text-terminal-200;
+  }
+}
+
+/* Cargo status styles */
+@layer utilities {
+  .cargo-planned {
+    @apply bg-blue-500 text-white;
+  }
+  
+  .cargo-allocated {
+    @apply bg-yellow-500 text-black;
+  }
+  
+  .cargo-occupied {
+    @apply bg-green-500 text-white;
+  }
+  
+  .cargo-blocked {
+    @apply bg-red-500 text-white;
+  }
+  
+  .cargo-maintenance {
+    @apply bg-purple-500 text-white;
+  }
+  
+  /* Grid cell styles */
+  .grid-cell {
+    @apply border border-terminal-600 bg-terminal-800 hover:bg-terminal-700 transition-colors cursor-pointer;
+  }
+  
+  .grid-cell-selected {
+    @apply border-blue-500 bg-blue-500/20;
+  }
+  
+  .grid-cell-occupied {
+    @apply bg-green-500/20 border-green-500;
+  }
+  
+  .grid-cell-blocked {
+    @apply bg-red-500/20 border-red-500;
+  }
+  
+  /* Occupancy level styles */
+  .occupancy-empty {
+    @apply bg-green-500;
+  }
+  
+  .occupancy-low {
+    @apply bg-lime-500;
+  }
+  
+  .occupancy-medium {
+    @apply bg-yellow-500;
+  }
+  
+  .occupancy-high {
+    @apply bg-orange-500;
+  }
+  
+  .occupancy-full {
+    @apply bg-red-500;
+  }
+}
+
+/* OpenLayers specific styles */
+.ol-map {
+  @apply bg-terminal-900;
+}
+
+.ol-control {
+  @apply bg-terminal-800 border-terminal-600;
+}
+
+.ol-control button {
+  @apply bg-terminal-700 text-terminal-200 hover:bg-terminal-600;
+}
+
+.ol-zoom {
+  @apply bg-terminal-800 border border-terminal-600 rounded-lg;
+}
+
+.ol-attribution {
+  @apply bg-terminal-800/90 text-terminal-300;
+}
+
+/* Custom scrollbar styles */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: theme('colors.terminal.600') theme('colors.terminal.800');
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  @apply bg-terminal-800;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  @apply bg-terminal-600 rounded-full;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  @apply bg-terminal-500;
+}
+
+/* Animation utilities */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    transform: translateY(10px); 
+    opacity: 0; 
+  }
+  to { 
+    transform: translateY(0); 
+    opacity: 1; 
+  }
+}
+
+@keyframes slideDown {
+  from { 
+    transform: translateY(-10px); 
+    opacity: 0; 
+  }
+  to { 
+    transform: translateY(0); 
+    opacity: 1; 
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-break {
+    page-break-before: always;
+  }
+  
+  .print-avoid-break {
+    page-break-inside: avoid;
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .card {
+    @apply border-2;
+  }
+  
+  .btn {
+    @apply border-2;
+  }
+}
+
+/* Focus visible for better keyboard navigation */
+.focus-visible:focus {
+  @apply outline-2 outline-blue-500 outline-offset-2;
+}
+
